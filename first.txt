@@ -1,0 +1,514 @@
+🚀 Git Interview Questions & Answers (2 Years Experience — Real-Time Scenarios)
+
+
+🟢 1. Basic Git Interview Questions
+❓1. What is Git?
+✅ Answer:
+
+Git is a distributed version control system used to track code changes and collaborate with developers.
+
+Main benefits:
+
+Version tracking
+Collaboration
+Branching
+Rollback
+❓2. Difference between Git and GitHub?
+✅ Answer:
+Git	GitHub
+Version control tool	Cloud hosting platform
+Works locally	Stores repositories online
+❓3. What is a repository?
+✅ Answer:
+
+A repository (repo) stores:
+
+Source code
+Commit history
+Branches
+Configuration files
+❓4. What is a commit?
+✅ Answer:
+
+A commit saves changes in Git with a unique commit ID.
+
+Example:
+
+git commit -m "Added login feature"
+❓5. What is a branch?
+✅ Answer:
+
+A branch is an isolated development line used to work on features independently.
+
+🟡 2. Intermediate Git Questions (2-Year Experience)
+❓6. Difference between git fetch and git pull?
+✅ Answer:
+git fetch	git pull
+Downloads changes only	Downloads + merges changes
+❓7. What is merge conflict?
+✅ Answer:
+
+Merge conflict occurs when two people modify the same file lines and Git cannot decide automatically.
+
+❓8. How do you resolve merge conflicts?
+✅ Answer:
+
+Steps:
+
+Open conflicted file
+Remove conflict markers:
+<<<<<<<
+=======
+>>>>>>>
+Keep correct code
+Add and commit:
+git add .
+git commit
+❓9. What is git stash?
+✅ Answer:
+
+Temporarily saves uncommitted changes.
+
+Example:
+
+git stash
+git stash pop
+❓10. What is HEAD in Git?
+✅ Answer:
+
+HEAD points to the current branch or latest commit.
+
+🔴 3. REAL-TIME GIT SCENARIOS (VERY IMPORTANT)
+🚀 Scenario 1 — Developer Code Missing After Pull
+❓Interviewer:
+
+“After git pull, your code disappeared. What will you do?”
+
+✅ Answer:
+
+First I check:
+
+git status
+git log
+
+Possible causes:
+
+Pull overwrote local changes
+Wrong branch checkout
+
+If changes were not committed:
+
+git reflog
+
+Used reflog to recover previous state.
+
+🚀 Scenario 2 — Merge Conflict During Release
+❓Interviewer:
+
+“How did you handle merge conflicts?”
+
+✅ Answer:
+
+I identified conflicted files:
+
+git status
+
+Then:
+
+Compared both code changes
+Discussed with developers if needed
+Resolved manually
+Tested application
+Committed resolved code
+🚀 Scenario 3 — Wrong Code Pushed to Production Branch
+❓Interviewer:
+
+“What if wrong code is pushed to main branch?”
+
+✅ Answer:
+
+I immediately:
+
+Identified commit ID
+Reverted changes:
+git revert <commit-id>
+
+or reset if approved:
+
+git reset --hard <commit-id>
+
+Then re-triggered CI/CD pipeline.
+
+🚀 Scenario 4 — Jenkins Git Clone Failed
+❓Interviewer:
+
+“Jenkins unable to clone repository.”
+
+✅ Answer:
+
+I checked:
+
+Repository URL
+Git credentials
+SSH key/token expiry
+Network access
+
+Common issue:
+
+Permission denied (publickey)
+
+Fix:
+
+Updated SSH keys in Jenkins credentials.
+🚀 Scenario 5 — Accidentally Deleted Branch
+❓Interviewer:
+
+“How do you recover deleted branch?”
+
+✅ Answer:
+
+Used:
+
+git reflog
+
+Then recreated:
+
+git checkout -b branch-name <commit-id>
+🚀 Scenario 6 — Need to Move Changes to Another Branch
+❓Interviewer:
+
+“You committed in wrong branch.”
+
+✅ Answer:
+
+Used:
+
+git cherry-pick <commit-id>
+
+or:
+
+git stash
+git checkout correct-branch
+git stash pop
+🚀 Scenario 7 — Production Hotfix
+❓Interviewer:
+
+“Critical bug in production. What process do you follow?”
+
+✅ Answer:
+Create hotfix branch:
+git checkout -b hotfix
+Fix issue
+Test locally
+Push changes
+Create PR
+Merge after approval
+Trigger deployment
+🟣 4. Frequently Asked Git Commands
+Clone Repository
+git clone <repo-url>
+Check Status
+git status
+Create Branch
+git checkout -b feature-login
+Switch Branch
+git checkout main
+Pull Latest Code
+git pull origin main
+Push Changes
+git push origin main
+View Commit History
+git log
+Undo Last Commit
+git reset --soft HEAD~1
+🔥 5. GitHub + Jenkins Questions
+❓How Jenkins integrates with GitHub?
+✅ Answer:
+Jenkins connects to GitHub repository
+GitHub webhook triggers pipeline automatically
+Jenkins pulls latest code and executes build
+❓What authentication methods used in Git?
+✅ Answer:
+Username/password (old)
+Personal access token
+SSH keys
+🚀 6. Branching Strategy Questions
+❓Which branching strategy used in your project?
+✅ Answer:
+
+We used:
+
+main → production
+develop → integration
+feature branches → new features
+hotfix branches → urgent fixes
+🔥 7. Real Interview “Tell Me One Git Issue You Faced”
+✅ PERFECT ANSWER FORMAT
+Problem
+
+Merge conflict during release deployment.
+
+Investigation
+
+Checked conflicting files using:
+
+git status
+Root Cause
+
+Two developers modified same configuration file.
+
+Resolution
+
+Resolved conflicts manually and tested application.
+
+Prevention
+
+Improved branch synchronization and pull request reviews.
+
+
+
+🔥 MOST ASKED GIT INTERVIEW QUESTIONS WITH ANSWERS (2 Years Experience)
+
+
+🚀 1. Difference Between Merge and Rebase
+❓Question:
+
+“What is the difference between git merge and git rebase?”
+
+✅ Answer:
+Merge	Rebase
+Combines branches with merge commit	Moves commits to new base
+Preserves history	Creates cleaner history
+Safer	Risky on shared branches
+Merge Example:
+git checkout main
+git merge feature
+Rebase Example:
+git checkout feature
+git rebase main
+✅ Real-Time Explanation:
+
+In our project we mostly used merge for safety and team collaboration.
+
+🚀 2. What is Git Stash?
+❓Question:
+
+“What is git stash?”
+
+✅ Answer:
+
+Git stash temporarily saves uncommitted changes without committing them.
+
+Useful when:
+
+Need to switch branch quickly
+Pull latest code
+Emergency fixes
+Commands:
+git stash
+git stash pop
+🚀 3. How to Resolve Merge Conflict?
+❓Question:
+
+“How do you resolve merge conflicts?”
+
+✅ Answer:
+
+Steps:
+
+Check conflict:
+git status
+Open conflicted file
+
+Git shows:
+
+<<<<<<< HEAD
+=======
+>>>>>>> feature
+Remove unwanted code and keep correct changes
+Add and commit:
+git add .
+git commit
+✅ Real-Time Explanation:
+
+I verify application functionality after conflict resolution before pushing code.
+
+🚀 4. Difference Between Fetch and Pull
+❓Question:
+
+“Difference between git fetch and git pull?”
+
+✅ Answer:
+Fetch	Pull
+Downloads latest changes only	Downloads + merges
+Safer	Directly modifies branch
+Fetch:
+git fetch
+Pull:
+git pull origin main
+✅ Real-Time Usage:
+
+Usually I use:
+
+fetch before reviewing changes
+pull for updating working branch
+🚀 5. What is Cherry-Pick?
+❓Question:
+
+“What is git cherry-pick?”
+
+✅ Answer:
+
+Cherry-pick copies a specific commit from one branch to another.
+
+Example:
+git cherry-pick <commit-id>
+✅ Real-Time Scenario:
+
+Used when:
+
+Developer committed in wrong branch
+Need only one fix from another branch
+🚀 6. Difference Between Revert and Reset
+❓Question:
+
+“Difference between git revert and git reset?”
+
+✅ Answer:
+Revert	Reset
+Creates new commit to undo changes	Removes commits
+Safe for shared branches	Risky for shared branches
+Revert:
+git revert <commit-id>
+Reset:
+git reset --hard HEAD~1
+✅ Real-Time Usage:
+
+In production branches we prefer:
+
+git revert
+
+because it is safer.
+
+🚀 7. Explain Branching Strategy
+❓Question:
+
+“Which branching strategy used in your project?”
+
+✅ Answer:
+
+We used:
+
+main → production
+develop → integration testing
+feature/* → new features
+hotfix/* → urgent production fixes
+✅ Flow:
+
+Developer creates feature branch → code review → merge into develop → testing → merge into main.
+
+🚀 8. Explain One Real Git Issue You Faced
+❓Question:
+
+“Tell me one Git issue you faced.”
+
+✅ Best Professional Answer:
+Problem:
+
+Merge conflict during release deployment.
+
+Investigation:
+
+Checked conflicting files using:
+
+git status
+Root Cause:
+
+Two developers modified same configuration file.
+
+Resolution:
+
+Resolved conflicts manually, tested application, and merged successfully.
+
+Prevention:
+
+Improved pull request review process.
+
+🚀 9. How Git Integrated with Jenkins?
+❓Question:
+
+“How Jenkins integrates with Git?”
+
+✅ Answer:
+Jenkins connects to GitHub/GitLab repository
+Webhook triggers Jenkins automatically on code push
+Jenkins pulls latest code
+Executes build/test/deployment pipeline
+✅ Example:
+
+Developer pushes code → GitHub webhook → Jenkins pipeline starts automatically.
+
+🚀 10. How Do You Rollback Code?
+❓Question:
+
+“How do you rollback code?”
+
+✅ Answer:
+
+Rollback can be done using:
+
+git revert <commit-id>
+
+or deploy previous stable release.
+
+✅ Real-Time Flow:
+Identify stable commit
+Revert problematic commit
+Trigger Jenkins deployment
+Verify application health
+🔥 BONUS QUESTIONS (VERY COMMON)
+🚀 11. What is HEAD in Git?
+✅ Answer:
+
+HEAD points to the current active branch and latest commit.
+
+🚀 12. What is Pull Request?
+✅ Answer:
+
+Pull Request (PR) is used for:
+
+Code review
+Approval process
+Merge collaboration
+🚀 13. How Do You Delete Branch?
+Local:
+git branch -d feature
+Remote:
+git push origin --delete feature
+🚀 14. How to Check Commit History?
+git log
+
+Short format:
+
+git log --oneline
+🚀 15. How to Recover Deleted Commit?
+✅ Answer:
+
+Using:
+
+git reflog
+
+Then:
+
+git checkout <commit-id>
+💥 SUPER IMPORTANT INTERVIEW TIP
+
+For 2 years experience:
+Interviewers expect:
+✔ Practical Git usage
+✔ Conflict handling
+✔ Branch management
+✔ Jenkins integration
+✔ Troubleshooting knowledge
+
+NOT deep internal Git theory.
