@@ -1,0 +1,292 @@
+🔥 Real company Jenkins scenarios (TCS / Infosys / Capgemini style)
+
+
+🔥 Real Company Jenkins Scenarios (TCS / Infosys / Capgemini Style)
+
+These are the kinds of questions asked in real DevOps support + CI/CD interviews for around 2 years experience.
+
+Interviewers usually ask:
+
+“What did you do in your project?”
+“Suppose production failed?”
+“How did you troubleshoot Jenkins?”
+“Explain one real issue you solved.”
+
+You should answer in:
+
+Problem
+Root cause
+Fix
+Prevention
+
+That sounds professional.
+
+🚀 Scenario 1 — Build Failed After Developer Push
+❓Interviewer:
+
+“Developer pushed code and Jenkins build failed. What did you do?”
+
+✅ Answer:
+
+First I checked the Jenkins console output.
+
+I verified:
+
+Git checkout success
+Dependency download
+Maven build logs
+
+Then I identified the issue was:
+
+Compilation failure
+
+A dependency version mismatch caused the issue.
+
+I coordinated with the developer, updated the dependency version, and re-triggered the build successfully.
+
+To prevent future issues:
+
+We added dependency version validation
+Added build checks in lower environment first
+🚀 Scenario 2 — Jenkins Job Suddenly Stopped Working
+❓Interviewer:
+
+“One Jenkins job was working yesterday but failing today.”
+
+✅ Answer:
+
+I checked:
+
+sudo systemctl status jenkins
+
+Jenkins service was running.
+
+Then I checked:
+
+Disk space
+Java version
+Plugin updates
+Credential expiry
+
+Issue:
+Disk space was 100% full.
+
+Fix:
+
+df -h
+du -sh /var/lib/jenkins/*
+
+Deleted old workspaces and enabled build retention policy.
+
+🚀 Scenario 3 — GitHub Webhook Not Triggering
+❓Interviewer:
+
+“Code push is happening but Jenkins is not auto-triggering.”
+
+✅ Answer:
+
+I checked:
+
+GitHub webhook URL
+Jenkins webhook trigger enabled
+Firewall/network issue
+GitHub webhook delivery logs
+
+Issue:
+Webhook URL was inaccessible due to firewall restriction.
+
+Fix:
+Allowed Jenkins server port and reconfigured webhook.
+
+🚀 Scenario 4 — Deployment Failed in Production
+❓Interviewer:
+
+“How will you troubleshoot deployment failure?”
+
+✅ Answer:
+
+First I identified which stage failed.
+
+Then checked:
+
+SSH connectivity
+Deployment script
+Server disk space
+Artifact availability
+
+Issue:
+Application server already using the port.
+
+Fix:
+
+sudo netstat -tulnp
+sudo kill -9 <pid>
+
+Then redeployed successfully.
+
+🚀 Scenario 5 — Jenkins Running Slow
+❓Interviewer:
+
+“Jenkins is very slow. What steps will you take?”
+
+✅ Answer:
+
+I checked:
+
+CPU usage
+Memory usage
+Number of running jobs
+Plugin health
+
+Commands:
+
+top
+free -m
+df -h
+
+Then:
+
+Removed unused plugins
+Cleaned old builds
+Increased executor memory
+Configured distributed agents
+🚀 Scenario 6 — Credentials Exposed in Pipeline
+❓Interviewer:
+
+“How do you securely manage passwords in Jenkins?”
+
+✅ Answer:
+
+We never hardcoded passwords.
+
+Used:
+
+Jenkins Credentials Manager
+Secret Text
+SSH Keys
+
+Example:
+
+withCredentials([string(credentialsId: 'token', variable: 'TOKEN')]) {
+    sh 'echo $TOKEN'
+}
+🚀 Scenario 7 — Jenkins Agent Offline
+❓Interviewer:
+
+“One agent suddenly went offline.”
+
+✅ Answer:
+
+I checked:
+
+Network connectivity
+Java availability
+SSH connection
+Agent logs
+
+Restarted agent service and verified labels.
+
+🚀 Scenario 8 — Production Deployment Approval
+❓Interviewer:
+
+“How do you avoid accidental production deployments?”
+
+✅ Answer:
+
+We added manual approval stage before production.
+
+Example:
+
+input message: 'Approve Production Deployment?'
+
+Only authorized users can approve deployment.
+
+🚀 Scenario 9 — Rollback Strategy
+❓Interviewer:
+
+“If production deployment fails, how do you rollback?”
+
+✅ Answer:
+
+We stored versioned artifacts.
+
+Rollback steps:
+
+Select previous stable build
+Redeploy previous artifact
+Verify application health
+
+Artifacts stored in:
+
+Nexus
+Artifactory
+Jenkins archive
+🚀 Scenario 10 — Real CI/CD Flow Explanation
+❓Interviewer:
+
+“Explain your end-to-end Jenkins workflow.”
+
+✅ Best Professional Answer:
+
+Developer pushes code to GitHub.
+
+GitHub webhook triggers Jenkins pipeline.
+
+Pipeline stages:
+
+Checkout code
+Build using Maven
+Run unit tests
+Create artifact
+Build Docker image
+Push image to Docker registry
+Deploy to Dev/QA server
+Manual approval for production
+
+Monitoring done using logs and notifications.
+
+🔥 HIGHLY ASKED COMMANDS IN INTERVIEWS
+systemctl status jenkins
+journalctl -u jenkins
+df -h
+free -m
+top
+netstat -tulnp
+docker ps
+kubectl get pods
+🚀 Most Asked “Tell Me About One Issue You Faced”
+
+Use this structure:
+
+✅ PERFECT FORMAT
+Problem
+
+“Build failed during deployment.”
+
+Investigation
+
+“Checked console logs and server connectivity.”
+
+Root Cause
+
+“Port conflict on application server.”
+
+Resolution
+
+“Killed unused process and redeployed.”
+
+Prevention
+
+“Added pre-deployment port validation.”
+
+💥 SUPER IMPORTANT
+
+For 2 years experience, interviewers mainly check:
+
+Troubleshooting mindset
+Pipeline understanding
+Linux knowledge
+CI/CD flow
+Communication
+
+Not deep theory.
