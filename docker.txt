@@ -1,0 +1,391 @@
+If you're targeting 2+ years DevOps experience, Docker questions are usually not "What is Docker?" type. Interviewers ask real-time scenarios, troubleshooting, optimization, networking, volumes, and production issues.
+
+1. What is the difference between Docker Image and Container?
+Answer
+
+Image
+
+Read-only template
+Contains application code + dependencies
+Used to create containers
+
+Container
+
+Running instance of an image
+Has its own process, network, filesystem
+
+Example:
+
+docker pull nginx
+
+Downloads image.
+
+docker run nginx
+
+Creates and starts a container.
+
+2. Difference Between CMD and ENTRYPOINT
+CMD
+
+Provides default command.
+
+CMD ["java","-jar","app.jar"]
+
+Can be overridden.
+
+docker run image bash
+ENTRYPOINT
+
+Fixed executable.
+
+ENTRYPOINT ["java","-jar","app.jar"]
+
+Always runs.
+
+Real-time Use
+
+ENTRYPOINT → application startup
+
+CMD → default arguments
+
+3. Explain Docker Architecture
+Components
+Docker Client
+Docker Daemon
+Docker Images
+Docker Containers
+Docker Registry
+
+Flow:
+
+docker run nginx
+      ↓
+Docker Client
+      ↓
+Docker Daemon
+      ↓
+Pull Image
+      ↓
+Create Container
+4. What Happens When You Run Docker Run?
+Interview Favorite
+docker run nginx
+
+Steps:
+
+Checks local image
+Pulls image if absent
+Creates container
+Allocates network
+Creates writable layer
+Starts process
+Returns container ID
+5. Difference Between Docker Stop and Kill
+docker stop
+docker stop container
+Sends SIGTERM
+Graceful shutdown
+Waits before force stop
+docker kill
+docker kill container
+Sends SIGKILL
+Immediate stop
+Real-Time
+
+Production → Prefer stop
+
+6. Explain Docker Volumes
+Problem
+
+Container deleted:
+
+docker rm container
+
+Data also gone.
+
+Solution
+
+Volumes
+
+docker volume create mysql-data
+docker run -v mysql-data:/var/lib/mysql mysql
+
+Data remains.
+
+Real-time
+
+Database containers always use volumes.
+
+7. Bind Mount vs Volume
+Bind Mount
+-v /host/data:/app/data
+
+Host directory mapped.
+
+Volume
+-v mysql-data:/var/lib/mysql
+
+Managed by Docker.
+
+Interview Answer
+
+Production → Volume
+
+Development → Bind Mount
+
+8. Explain Docker Networking
+Bridge Network
+
+Default.
+
+docker network ls
+
+Containers communicate inside host.
+
+Host Network
+
+Uses host machine network.
+
+Overlay Network
+
+Used in Swarm/Kubernetes.
+
+Cross-host communication.
+
+9. How Containers Communicate?
+
+Create network:
+
+docker network create app-net
+
+Run:
+
+docker run --network app-net --name db mysql
+docker run --network app-net --name app image
+
+Application connects using:
+
+db:3306
+
+instead of IP.
+
+10. What Is Dockerfile?
+Example
+FROM openjdk:17
+
+WORKDIR /app
+
+COPY target/app.jar .
+
+EXPOSE 8080
+
+CMD ["java","-jar","app.jar"]
+
+Build:
+
+docker build -t app:v1 .
+
+Run:
+
+docker run app:v1
+11. Difference Between COPY and ADD
+COPY
+
+Simple file copy.
+
+COPY app.jar /app
+ADD
+
+Can extract archives and URLs.
+
+ADD app.tar.gz /app
+Interview
+
+Use COPY unless ADD feature required.
+
+12. Explain Docker Layers
+
+Each instruction creates layer.
+
+FROM ubuntu
+RUN apt update
+RUN apt install nginx
+COPY . .
+
+Layers cached.
+
+Benefit:
+
+Faster builds.
+
+13. How to Reduce Docker Image Size?
+Real-Time Question
+
+Use:
+
+Alpine Images
+FROM openjdk:17-alpine
+Multi-stage Builds
+FROM maven AS build
+RUN mvn package
+
+FROM openjdk:17
+COPY --from=build app.jar .
+Remove Unnecessary Files
+
+Smaller image.
+
+Faster deployment.
+
+14. Container Keeps Restarting. How Will You Troubleshoot?
+Answer
+
+Check logs:
+
+docker logs container
+
+Inspect:
+
+docker inspect container
+
+Enter container:
+
+docker exec -it container bash
+
+Check process:
+
+ps -ef
+
+Verify ports and configs.
+
+15. How To Access Running Container?
+docker exec -it container_name bash
+
+or
+
+docker exec -it container_name sh
+
+Used daily by DevOps engineers.
+
+16. Difference Between Docker Compose and Docker Run
+Docker Run
+
+Single container.
+
+docker run nginx
+Docker Compose
+
+Multiple containers.
+
+services:
+  app:
+    image: app
+
+  mysql:
+    image: mysql
+
+Start:
+
+docker-compose up -d
+17. Real-Time Scenario
+Question
+
+Application container can't connect to MySQL container. What will you check?
+
+Answer
+Container running?
+docker ps
+Same network?
+docker network inspect app-net
+Port exposed?
+DNS name correct?
+mysql:3306
+Check logs
+docker logs mysql
+18. Real-Time Scenario
+Question
+
+Docker image is 2GB. How will you optimize it?
+
+Answer
+Use Alpine image
+Multi-stage build
+Remove cache files
+Avoid unnecessary packages
+Minimize layers
+19. Real-Time Scenario
+Question
+
+Container is consuming high memory.
+
+Answer
+
+Check:
+
+docker stats
+
+Inspect application.
+
+Limit resources:
+
+docker run -m 512m image
+
+CPU limit:
+
+docker run --cpus=1 image
+20. Real-Time Scenario
+Question
+
+One container suddenly stopped in production. What steps will you take?
+
+Answer
+docker ps -a
+
+Check exit code:
+
+docker inspect container
+
+Check logs:
+
+docker logs container
+
+Check memory:
+
+docker stats
+
+Check host disk:
+
+df -h
+
+Find root cause and redeploy.
+
+Most Asked Experienced Docker Commands
+docker ps
+docker ps -a
+docker images
+docker pull
+docker build
+docker run
+docker exec
+docker logs
+docker inspect
+docker stats
+docker stop
+docker kill
+docker rm
+docker rmi
+docker network ls
+docker network inspect
+docker volume ls
+docker volume inspect
+docker-compose up -d
+docker-compose down
+Interview Scenario (Very Common)
+
+Interviewer: "Tell me one Docker issue you solved."
+
+Answer:
+
+In my project, the application container was unable to connect to the MySQL container. I checked container status using docker ps, verified both containers were on the same network using docker network inspect, reviewed logs using docker logs, and found the application was using the wrong database hostname. After changing the hostname to the Docker service name and redeploying through Jenkins, connectivity was restored successfully.
+
+This type of answer sounds like real DevOps experience and is exactly what interviewers look for in 2+ year Docker interviews
